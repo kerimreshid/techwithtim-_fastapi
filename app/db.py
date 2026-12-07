@@ -16,7 +16,7 @@ class Base(DeclarativeBase):
     pass
 
 
-class Post(DeclarativeBase):   
+class Post(Base):   
     __tablename__ = "posts"
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     caption = Column(Text)
@@ -30,7 +30,7 @@ async_sessionmaker=async_sessionmaker(engine,expire_on_commit=False)
 
 async def create_db_and_tables():
     async with engine.begin()as coon:
-       await coon.run_sync(declarative_base.metadata.create_all)
+       await coon.run_sync(Base.metadata.create_all)
 
 
 async def get_async_session()-> AsyncGenerator[AsyncSession,None]:
